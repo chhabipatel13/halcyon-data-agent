@@ -1,0 +1,73 @@
+feedback_id,flight_id,route,date,cabin,comment
+FB001,HA217,SIN-MNL,2026-09-29,Business,Long queue at the gate and boarding was chaotic and slow.
+FB002,HA187,SIN-HKG,2026-09-21,Economy,Landed early and the cabin was spotless. Excellent.
+FB003,HA209,SIN-MNL,2026-09-27,Business,"Terrible connection, missed my onward flight because of the delay."
+FB004,HA182,SIN-SYD,2026-09-21,Economy,"Average experience, on time but cramped."
+FB005,HA208,SIN-CGK,2026-09-27,Premium Economy,"Crew were warm and attentive, a lovely flight."
+FB006,HA186,SIN-DEL,2026-09-21,Economy,Meal was cold and the cabin felt dirty.
+FB007,HA198,SIN-SYD,2026-09-25,Economy,Meal was cold and the cabin felt dirty.
+FB008,HA170,SIN-DEL,2026-09-17,Premium Economy,"Okay flight, the entertainment screen was small."
+FB009,HA167,SIN-BKK,2026-09-17,Economy,"Okay flight, the entertainment screen was small."
+FB010,HA127,SIN-BKK,2026-09-07,Business,"Crew were warm and attentive, a lovely flight."
+FB011,HA155,SIN-HKG,2026-09-13,Premium Economy,Comfortable seats and excellent service throughout.
+FB012,HA146,SIN-DEL,2026-09-11,Business,Friendly staff and the laksa on board was great.
+FB013,HA183,SIN-BKK,2026-09-21,Economy,Meal was cold and the cabin felt dirty.
+FB014,HA143,SIN-BKK,2026-09-11,Economy,Comfortable seats and excellent service throughout.
+FB015,HA108,SIN-PER,2026-09-01,Economy,Long queue at the gate and boarding was chaotic and slow.
+FB016,HA152,SIN-CGK,2026-09-13,Business,"Okay flight, the entertainment screen was small."
+FB017,HA193,SIN-MNL,2026-09-23,Economy,"Quick check-in and a pleasant, quiet cabin."
+FB018,HA123,SIN-HKG,2026-09-05,Economy,"Smooth boarding and great food, would fly again."
+FB019,HA102,SIN-SYD,2026-09-01,Premium Economy,Seat was broken and the crew seemed rude.
+FB020,HA135,SIN-BKK,2026-09-09,Economy,"Okay flight, the entertainment screen was small."
+FB021,HA172,SIN-PER,2026-09-17,Premium Economy,Comfortable seats and excellent service throughout.
+FB022,HA190,SIN-SYD,2026-09-23,Economy,Lost my bag and the service desk was unhelpful.
+FB023,HA133,SIN-NRT,2026-09-09,Premium Economy,Lost my bag and the service desk was unhelpful.
+FB024,HA117,SIN-NRT,2026-09-05,Business,"Quick check-in and a pleasant, quiet cabin."
+FB025,HA207,SIN-BKK,2026-09-27,Business,Long queue at the gate and boarding was chaotic and slow.
+FB026,HA175,SIN-BKK,2026-09-19,Economy,"Smooth boarding and great food, would fly again."
+FB027,HA216,SIN-CGK,2026-09-29,Business,Lost my bag and the service desk was unhelpful.
+FB028,HA179,SIN-HKG,2026-09-19,Economy,Lost my bag and the service desk was unhelpful.
+FB029,HA154,SIN-DEL,2026-09-13,Economy,"Terrible connection, missed my onward flight because of the delay."
+FB030,HA161,SIN-MNL,2026-09-15,Economy,Long queue at the gate and boarding was chaotic and slow.
+FB031,HA162,SIN-DEL,2026-09-15,Economy,Seat was broken and the crew seemed rude.
+FB032,HA144,SIN-CGK,2026-09-11,Economy,"Flight was fine, nothing special."
+FB033,HA202,SIN-DEL,2026-09-25,Premium Economy,Long queue at the gate and boarding was chaotic and slow.
+FB034,HA105,SIN-MNL,2026-09-01,Economy,"Crew were warm and attentive, a lovely flight."
+FB035,HA129,SIN-MNL,2026-09-07,Business,"Terrible connection, missed my onward flight because of the delay."
+FB036,HA220,SIN-PER,2026-09-29,Premium Economy,Lost my bag and the service desk was unhelpful.
+FB037,HA116,SIN-PER,2026-09-03,Economy,"Terrible connection, missed my onward flight because of the delay."
+FB038,HA201,SIN-MNL,2026-09-25,Premium Economy,"Crew were warm and attentive, a lovely flight."
+FB039,HA142,SIN-SYD,2026-09-11,Economy,"Delayed for over an hour with no updates, very frustrating."
+FB040,HA103,SIN-BKK,2026-09-01,Economy,"Quick check-in and a pleasant, quiet cabin."
+FB041,HA211,SIN-HKG,2026-09-27,Economy,"Delayed for over an hour with no updates, very frustrating."
+FB042,HA159,SIN-BKK,2026-09-15,Premium Economy,"Flight was fine, nothing special."
+FB043,HA166,SIN-SYD,2026-09-17,Economy,"Smooth boarding and great food, would fly again."
+FB044,HA136,SIN-CGK,2026-09-09,Premium Economy,Lost my bag and the service desk was unhelpful.
+FB045,HA148,SIN-PER,2026-09-11,Business,Seat was broken and the crew seemed rude.
+FB046,HA111,SIN-BKK,2026-09-03,Premium Economy,Landed early and the cabin was spotless. Excellent.
+FB047,HA200,SIN-CGK,2026-09-25,Economy,"Terrible connection, missed my onward flight because of the delay."
+FB048,HA125,SIN-NRT,2026-09-07,Premium Economy,"Quick check-in and a pleasant, quiet cabin."
+FB049,HA169,SIN-MNL,2026-09-17,Business,Friendly staff and the laksa on board was great.
+FB050,HA188,SIN-PER,2026-09-21,Economy,"Flight was fine, nothing special."
+FB051,HA113,SIN-MNL,2026-09-03,Economy,"Delayed for over an hour with no updates, very frustrating."
+FB052,HA120,SIN-CGK,2026-09-05,Economy,Friendly staff and the laksa on board was great.
+FB053,HA196,SIN-PER,2026-09-23,Premium Economy,Seat was broken and the crew seemed rude.
+FB054,HA215,SIN-BKK,2026-09-29,Economy,Meal was cold and the cabin felt dirty.
+FB055,HA160,SIN-CGK,2026-09-15,Economy,"Smooth boarding and great food, would fly again."
+FB056,HA180,SIN-PER,2026-09-19,Premium Economy,"Terrible connection, missed my onward flight because of the delay."
+FB057,HA122,SIN-DEL,2026-09-05,Premium Economy,Long queue at the gate and boarding was chaotic and slow.
+FB058,HA218,SIN-DEL,2026-09-29,Premium Economy,Comfortable seats and excellent service throughout.
+FB059,HA174,SIN-SYD,2026-09-19,Economy,"Crew were warm and attentive, a lovely flight."
+FB060,HA106,SIN-DEL,2026-09-01,Premium Economy,Comfortable seats and excellent service throughout.
+FB061,HA137,SIN-MNL,2026-09-09,Business,"Okay flight, the entertainment screen was small."
+FB062,HA165,SIN-NRT,2026-09-17,Business,Lost my bag and the service desk was unhelpful.
+FB063,HA163,SIN-HKG,2026-09-15,Economy,"Average experience, on time but cramped."
+FB064,HA134,SIN-SYD,2026-09-09,Business,"Average experience, on time but cramped."
+FB065,HA189,SIN-NRT,2026-09-23,Business,Friendly staff and the laksa on board was great.
+FB066,HA138,SIN-DEL,2026-09-09,Economy,Comfortable seats and excellent service throughout.
+FB067,HA177,SIN-MNL,2026-09-19,Economy,Long queue at the gate and boarding was chaotic and slow.
+FB068,HA109,SIN-NRT,2026-09-03,Business,Meal was cold and the cabin felt dirty.
+FB069,HA107,SIN-HKG,2026-09-01,Business,Lost my bag and the service desk was unhelpful.
+FB070,HA171,SIN-HKG,2026-09-17,Premium Economy,Friendly staff and the laksa on board was great.
+FB071,HA118,SIN-SYD,2026-09-05,Economy,"Flight was fine, nothing special."
+FB072,HA204,SIN-PER,2026-09-25,Premium Economy,"Delayed for over an hour with no updates, very frustrating."

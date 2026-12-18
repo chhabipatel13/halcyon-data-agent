@@ -1,0 +1,9 @@
+route,origin_city,destination_city,distance_km,launched_year,aircraft
+SIN-NRT,Singapore,Tokyo Narita,5320,2015,A350-900
+SIN-SYD,Singapore,Sydney,6290,2016,A350-900
+SIN-BKK,Singapore,Bangkok,1430,2012,A320neo
+SIN-CGK,Singapore,Jakarta,880,2012,A320neo
+SIN-MNL,Singapore,Manila,2390,2018,A321neo
+SIN-DEL,Singapore,Delhi,4150,2019,B787-9
+SIN-HKG,Singapore,Hong Kong,2580,2014,A321neo
+SIN-PER,Singapore,Perth,3910,2021,B787-9

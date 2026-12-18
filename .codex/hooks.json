@@ -1,0 +1,31 @@
+{
+  "description": "Workshop guard rails: keep secrets out of the model's context and keep the tests honest.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run --no-project --quiet python .codex/hooks/guard.py",
+            "timeout": 10,
+            "statusMessage": "Loading workshop rules"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|apply_patch",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run --no-project --quiet python .codex/hooks/guard.py",
+            "timeout": 10,
+            "statusMessage": "Checking workshop guard rails"
+          }
+        ]
+      }
+    ]
+  }
+}
