@@ -91,23 +91,68 @@ def apply_filters(rows: list[dict[str, Any]], filters: list[Filter]) -> list[dic
 
 def list_tables(args: ListTablesArgs) -> dict:
     """Return every table name with its description and row count."""
-    # TODO (Stage 1): see .agents/skills/workshop-stage/references/stage-1.md
-    raise NotImplementedError("Stage 1: list_tables")
+    tables = []
+    for name, description in TABLE_DESCRIPTIONS.items():
+        tables.append({
+            "name": name,
+            "description": description,
+            "row_count": len(load_table(name)),
+        })
+    return {"tables": tables}
 
 
 def describe_table(args: DescribeTableArgs) -> dict:
     """Return column metadata: name, type, and up to 3 example values."""
-    # TODO (Stage 1)
-    raise NotImplementedError("Stage 1: describe_table")
+    rows = load_table(args.table)
+    columns = []
+    if rows:
+        for name in rows[0]:
+            values = [row[name] for row in rows]
+            examples = []
+            for value in values:
+                if value not in examples:
+                    examples.append(value)
+                if len(examples) == 3:
+                    break
+            column_type = "number" if all(isinstance(value, (int, float)) for value in values) else "text"
+            columns.append({"name": name, "type": column_type, "examples": examples})
+    return {"table": args.table, "row_count": len(rows), "columns": columns}
 
 
 def read_rows(args: ReadRowsArgs) -> dict:
     """Return filtered rows, capped at args.limit."""
-    # TODO (Stage 1)
-    raise NotImplementedError("Stage 1: read_rows")
+    rows = apply_filters(load_table(args.table), args.filters)
+    return {"table": args.table, "matched": len(rows), "rows": rows[:args.limit]}
 
 
 # --- Stage 3: feature engineering -------------------------------------------
+
+def _operand(row: dict, token: str) -> float:
+    """Read a number from a row column or from a numeric token."""
+    if token in row:
+        return float(row[token])
+    try:
+        return float(token)
+    except ValueError:
+        raise ValueError(f"'{token}' is neither a column nor a number")
+
+
+def _aggregate(values: list[float], how: str) -> float:
+    """Aggregate numeric values using the requested operation."""
+    if how == "count":
+        return len(values)
+    if not values:
+        return 0.0
+    if how == "sum":
+        return round(sum(values), 4)
+    if how == "mean":
+        return round(sum(values) / len(values), 4)
+    if how == "min":
+        return min(values)
+    if how == "max":
+        return max(values)
+    raise ValueError(f"Unknown aggregate '{how}'")
+
 
 def compute(args: ComputeArgs) -> dict:
     """Filter rows, add derived columns with arithmetic, then aggregate.
@@ -117,16 +162,69 @@ def compute(args: ComputeArgs) -> dict:
       group_by  route
       aggregate mean of load_factor
     """
-    # TODO (Stage 3): also add the _operand and _aggregate helpers directly above this function
-    raise NotImplementedError("Stage 3: compute")
+    rows = [dict(row) for row in apply_filters(load_table(args.table), args.filters)]
+    for derive in args.derive:
+        for row in rows:
+            left = _operand(row, derive.left)
+            right = _operand(row, derive.right)
+            if derive.op == "add":
+                row[derive.name] = left + right
+            elif derive.op == "subtract":
+                row[derive.name] = left - right
+            elif derive.op == "multiply":
+                row[derive.name] = left * right
+            elif derive.op == "divide":
+                row[derive.name] = left / right if right != 0 else 0.0
+
+    if rows and args.column not in rows[0]:
+        raise ValueError(f"Unknown column '{args.column}'")
+
+    if args.group_by is None:
+        values = [1.0 if args.aggregate == "count" else float(row[args.column]) for row in rows]
+        result = _aggregate(values, args.aggregate)
+    else:
+        groups: dict[str, list[float]] = {}
+        for row in rows:
+            group = str(row[args.group_by])
+            groups.setdefault(group, [])
+            value = 1.0 if args.aggregate == "count" else float(row[args.column])
+            groups[group].append(value)
+        result = {group: _aggregate(values, args.aggregate) for group, values in sorted(groups.items())}
+
+    return {
+        "rows_used": len(rows),
+        "derived_columns": [derive.name for derive in args.derive],
+        "aggregate": f"{args.aggregate}({args.column})",
+        "group_by": args.group_by,
+        "result": result,
+    }
 
 
 # --- Stage 4: predictive model ----------------------------------------------
 
 def predict_sentiment(args: PredictSentimentArgs) -> dict:
     """Run the sentiment model over feedback comments and summarise the labels."""
-    # TODO (Stage 4)
-    raise NotImplementedError("Stage 4: predict_sentiment")
+    rows = apply_filters(load_table("feedback"), args.filters)[: args.limit]
+    predictions, source = classify_comments([row["comment"] for row in rows])
+    per_row = []
+    counts: dict[str, int] = {}
+    for row, prediction in zip(rows, predictions):
+        label = prediction["label"]
+        per_row.append({
+            "feedback_id": row["feedback_id"],
+            "route": row["route"],
+            "label": label,
+            "score": prediction["score"],
+        })
+        counts[label] = counts.get(label, 0) + 1
+    total = len(per_row)
+    return {
+        "model_source": source,
+        "rows_scored": total,
+        "counts": counts,
+        "share_negative": round(counts.get("NEGATIVE", 0) / total, 3) if total else 0.0,
+        "predictions": per_row,
+    }
 
 
 # ---------------------------------------------------------------------------

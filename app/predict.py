@@ -34,5 +34,17 @@ def _fallback(text: str) -> dict:
 
 def classify_comments(comments: list[str]) -> tuple[list[dict], str]:
     """Return one {label, score} per comment, plus which model produced them."""
-    # TODO (Stage 4): try Hugging Face when HF_TOKEN is set, otherwise use _fallback
-    raise NotImplementedError("Stage 4: classify_comments")
+    token = os.getenv("HF_TOKEN", "").strip()
+    if token:
+        try:
+            from huggingface_hub import InferenceClient
+
+            client = InferenceClient(token=token, timeout=20)
+            results = []
+            for text in comments:
+                top = client.text_classification(text, model=HF_MODEL)[0]
+                results.append({"label": top.label.upper(), "score": round(float(top.score), 3)})
+            return results, f"huggingface:{HF_MODEL}"
+        except Exception as exc:
+            print(f"[predict] Hugging Face call failed, using fallback: {exc}")
+    return ([_fallback(comment) for comment in comments], "fallback")

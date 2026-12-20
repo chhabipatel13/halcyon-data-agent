@@ -51,23 +51,68 @@ feedback = one sentence telling the agent what to fix, or 'Looks good.'"""
 
 async def plan_node(state: AgentState) -> str:
     """Chain-of-thought made visible: write a structured plan before acting."""
-    # TODO (Stage 3): replace this placeholder with a real structured plan from llm.parse.
-    # For now we skip planning and pass the question straight to the act node.
-    state.messages = [{"role": "user", "content": state.question}]
-    state.log("plan", "skipped (Stage 3 not built yet)")
+    state.plan = await llm.parse(PLANNER_INSTRUCTIONS, state.question, Plan)
+    state.log("plan", "; ".join(f"{s.step}. {s.tool}: {s.purpose}" for s in state.plan.steps))
+    state.messages = [{
+        "role": "user",
+        "content": f"Question: {state.question}\n\nPlan:\n{state.plan.model_dump_json(indent=2)}",
+    }]
     return "act"
 
 
 async def act_node(state: AgentState) -> str:
     """ReAct: the model Reasons, picks a tool (Act), we run it, it reads the result (Observe). Repeat."""
-    # TODO (Stage 2): see .agents/skills/workshop-stage/references/stage-2.md
-    raise NotImplementedError("Stage 2: act_node (the ReAct loop)")
+    for round_number in range(1, MAX_TOOL_ROUNDS + 1):
+        response = await llm.respond(AGENT_INSTRUCTIONS, state.messages, tool_schemas())
+        state.messages.extend(response.output)
+        calls = [item for item in response.output if item.type == "function_call"]
+        if not calls:
+            state.draft_answer = response.output_text
+            state.log("act", f"answered after {round_number - 1} tool round(s)")
+            return "judge"
+
+        for call in calls:
+            result = await asyncio.to_thread(run_tool, call.name, call.arguments)
+            result_text = json.dumps(result, default=str)
+            state.messages.append({
+                "type": "function_call_output",
+                "call_id": call.call_id,
+                "output": result_text,
+            })
+            state.tool_calls.append(ToolCallRecord(
+                tool=call.name,
+                arguments=json.loads(call.arguments or "{}"),
+                result_preview=result_text[:400],
+            ))
+            state.log("act", f"called {call.name}")
+
+    state.draft_answer = "I ran out of tool rounds before reaching an answer. Try a narrower question."
+    state.log("act", "stopped: tool round limit reached")
+    return "judge"
 
 
 async def judge_node(state: AgentState) -> str:
     """LLM-as-a-judge: a second model call checks the draft against the evidence."""
-    # TODO (Stage 5, stretch): replace this placeholder with an LLM-as-a-judge check.
-    state.log("judge", "skipped (Stage 5 not built yet)")
+    evidence = "\n".join(
+        f"- {call.tool}({call.arguments}) -> {call.result_preview}"
+        for call in state.tool_calls
+    ) or "- (no tools called)"
+    prompt = (
+        f"Question: {state.question}\n\nTool results:\n{evidence}"
+        f"\n\nDraft answer:\n{state.draft_answer}"
+    )
+    state.verdict = await llm.parse(JUDGE_INSTRUCTIONS, prompt, Verdict)
+    state.log(
+        "judge",
+        f"grounded={state.verdict.grounded} score={state.verdict.score}: {state.verdict.feedback}",
+    )
+    if not state.verdict.grounded and state.revisions < MAX_REVISIONS:
+        state.revisions += 1
+        state.messages.append({
+            "role": "user",
+            "content": f"A reviewer rejected your answer: {state.verdict.feedback} Use the tools to fix it.",
+        })
+        return "act"
     return "answer"
 
 
